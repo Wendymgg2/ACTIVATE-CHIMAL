@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d0b">
+  <title>ACTIVATE + CHIMAL | Plataforma Deportiva</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link
+  rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body class="logged-out">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-screen="dashboard">
+        <span class="brand-mark">AC</span><span>ACTIVATE<span class="green"> + CHIMAL</span></span>
+      </a>
+      <div class="user-mini">
+        <div class="avatar small" id="sideAvatar">⚡</div>
+        <div><strong id="sideName">Atleta</strong><small>Mi cuenta deportiva</small></div>
+      </div>
+      <p class="nav-label">MENÚ PRINCIPAL</p>
+      <nav class="nav-list">
+        <button class="nav-link" data-screen="places"><span>📍</span>Lugares cercanos</button>
+        <button class="nav-link active" data-screen="dashboard"><span>▦</span> Panel principal</button>
+        <button class="nav-link" data-screen="workouts"><span>◈</span> Entrenamientos</button>
+        <button class="nav-link" data-screen="challenges"><span>♜</span> Retos y logros</button>
+        <button class="nav-link" data-screen="stats"><span>▥</span> Estadísticas</button>
+        <button class="nav-link" data-screen="profile"><span>◉</span> Mi perfil</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-tip"><span>✦</span><strong>Tu esfuerzo crea resultados.</strong><small>Un paso más cada día.</small></div>
+        <button class="nav-link logout" id="logoutBtn"><span>↪</span> Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb">ACTIVATE + CHIMAL<span>/</span> <b id="pageLabel">Panel principal</b></div>
+        <div class="top-user"><span class="status-dot"></span><span>Cuenta activa</span><div class="avatar tiny" id="topAvatar">⚡</div></div>
+      </header>
+
+      <!-- ACCESO -->
+      <section class="screen auth-screen active" id="login">
+        <div class="auth-art">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="hero-symbol">AC</div>
+          <p class="eyebrow">ENTRENA · MEJORA · LOGRA MÁS</p>
+          <h1>Supera tus<br><span class="green">propios límites.</span></h1>
+          <p class="muted">Tu espacio para entrenar, avanzar y celebrar cada logro.</p>
+          <div class="art-pills"><span>⚡ Rendimiento</span><span>♜ Retos</span><span>▥ Progreso</span></div>
+        </div>
+        <div class="auth-card">
+          <div class="mobile-brand"><span class="brand-mark">ACTIVATE</span> SPORTIFY<span class="green"> + CHIMAL</span></div>
+          <p class="eyebrow">BIENVENIDO DE NUEVO</p>
+          <h2>Inicia sesión</h2><p class="muted">Ingresa a tu espacio deportivo.</p>
+          <form id="loginForm">
+            <label for="loginEmail">Correo electrónico</label>
+            <input id="loginEmail" type="email" placeholder="nombre@correo.com" required>
+            <label for="loginPassword">Contraseña</label>
+            <input id="loginPassword" type="password" placeholder="Tu contraseña" required minlength="6">
+            <button class="btn primary full" type="submit">Entrar a mi cuenta <span>→</span></button>
+          </form>
+          <p class="switch-auth">¿Aún no tienes cuenta? <button class="text-button" data-auth="register">Crear cuenta</button></p>
+          <p class="fine-print">Versión de demostración local. No uses contraseñas reales.</p>
+        </div>
+      </section>
+
+      <!-- REGISTRO -->
+      <section class="screen auth-screen" id="register">
+        <div class="auth-art register-art">
+          <div class="hero-symbol">AC</div><p class="eyebrow">TU CAMINO COMIENZA AQUÍ</p>
+          <h1>Construye tu<br><span class="green">mejor versión.</span></h1>
+          <p class="muted">Crea tu perfil y organiza tus objetivos deportivos.</p>
+        </div>
+        <div class="auth-card">
+          <div class="mobile-brand"><span class="brand-mark">ACTIVATE</span> <span class="green"> + CHIMAL</span></div>
+          <p class="eyebrow">ÚNETE A LA COMUNIDAD</p><h2>Crear cuenta</h2>
+          <p class="muted">Completa tus datos para comenzar.</p>
+          <form id="registerForm">
+            <label for="fullName">Nombre completo</label><input id="fullName" type="text" placeholder="Tu nombre" required maxlength="50">
+            <label for="regEmail">Correo electrónico</label><input id="regEmail" type="email" placeholder="nombre@correo.com" required>
+            <label for="username">Nombre de cuenta</label><input id="username" type="text" placeholder="Ej. atleta2026" required minlength="3" maxlength="20">
+            <label for="regPassword">Contraseña (mínimo 6 caracteres)</label><input id="regPassword" type="password" placeholder="Crea una contraseña" required minlength="6">
+            <button class="btn primary full" type="submit">Crear mi cuenta <span>→</span></button>
+          </form>
+          <p class="switch-auth">¿Ya tienes cuenta? <button class="text-button" data-auth="login">Iniciar sesión</button></p>
+          <p class="fine-print">Demostración: los datos se guardan solo en este navegador.</p>
+        </div>
+      </section>
+
+      <!-- AVATAR -->
+      <section class="screen" id="avatarSetup">
+        <div class="page-heading"><div><p class="eyebrow">IDENTIDAD DE ATLETA</p><h1>Crea tu avatar</h1><p class="muted">Elige un estilo que te represente.</p></div></div>
+        <div class="avatar-builder panel">
+          <div class="avatar-preview-wrap"><div class="avatar-preview" id="avatarPreview">🏃</div><h3 id="avatarPreviewName">Tu atleta</h3><p class="muted">Vista previa del avatar</p></div>
+          <div class="avatar-options">
+            <h3>Selecciona tu personaje</h3><p class="muted">Puedes cambiarlo cuando quieras.</p>
+            <div class="avatar-grid" id="avatarChoices">
+              <button class="avatar-choice selected" data-avatar="🏃">🏃<small>Runner</small></button>
+              <button class="avatar-choice" data-avatar="🏋️">🏋️<small>Fuerza</small></button>
+              <button class="avatar-choice" data-avatar="⚽">⚽<small>Fútbol</small></button>
+              <button class="avatar-choice" data-avatar="🏀">🏀<small>Básquet</small></button>
+              <button class="avatar-choice" data-avatar="🚴">🚴<small>Ciclismo</small></button>
+              <button class="avatar-choice" data-avatar="🧘">🧘<small>Yoga</small></button>
+            </div>
+            <div class="avatar-upload">
+    <label for="avatarImageInput">O utiliza tu propia fotografía</label>
+
+    <input
+        type="file"
+        id="avatarImageInput"
+        accept="image/*"
+    >
+
+    <small>Selecciona una imagen de tu galería.</small>
+</div>
+            <label for="avatarColor">Color de tu perfil</label><div class="color-row">
+              <button class="color-dot selected" data-color="#63e64d" style="--swatch:#63e64d" aria-label="Verde"></button>
+              <button class="color-dot" data-color="#45c7f5" style="--swatch:#45c7f5" aria-label="Azul"></button>
+              <button class="color-dot" data-color="#b58cff" style="--swatch:#b58cff" aria-label="Morado"></button>
+              <button class="color-dot" data-color="#ffb454" style="--swatch:#ffb454" aria-label="Naranja"></button>
+            </div>
+            <button class="btn primary" id="saveAvatar">Guardar avatar y continuar →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section class="screen" id="dashboard">
+        <!-- RACHA -->
+    <div class="panel">
+        <h3>🔥 Mi racha</h3>
+        <h2 id="streakCount">🔥 0 días</h2>
+        <p>Completa un entrenamiento diario.</p>
+    </div>
+        <div class="welcome-banner">
+          <div><p class="eyebrow">TU ESPACIO DEPORTIVO</p><h1>¡Hola, <span id="welcomeName">Atleta</span>! <span class="wave">✦</span></h1><p class="muted">Cada entrenamiento cuenta. ¿Qué objetivo vas a cumplir hoy?</p><button class="btn primary" data-screen="workouts">Explorar entrenamientos <span>→</span></button></div>
+          <div class="banner-art"><div class="banner-ring"></div><div class="banner-person" id="bannerAvatar">🏃</div><span class="float-tag">MODO PRO</span></div>
+        </div>
+        <div class="section-title"><div><p class="eyebrow">RESUMEN DE ACTIVIDAD</p><h2>Tu actividad</h2></div><span class="date-chip">● Semana actual</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon lime">⚡</div><p>Calorías estimadas</p><h2 id="caloriesCount">0 kcal</h2><span class="trend">↗ Demo de actividad</span></article>
+          <article class="stat-card"><div class="stat-icon blue">◈</div><p>Entrenamientos</p><h2 id="workoutCount">0</h2><span class="trend">Sesiones registradas</span></article>
+          <article class="stat-card"><div class="stat-icon purple">♜</div><p>Retos completados</p><h2 id="challengeCount">0</h2><span class="trend">Sigue sumando logros</span></article>
+          <article class="stat-card"><div class="stat-icon orange">◷</div><p>Tiempo activo</p><h2 id="activeTime">0h 0m</h2><span class="trend">Tiempo de ejemplo</span></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PARA HOY</p><h3>Entrenamientos destacados</h3></div><button class="text-button" data-screen="workouts">Ver todos →</button></div>
+            <div class="mini-workout"><div class="workout-symbol">🏃</div><div><strong>Cardio dinámico</strong><small>30 min · Intermedio</small></div><button class="round-arrow" data-screen="workouts">→</button></div>
+            <div class="mini-workout"><div class="workout-symbol">🏋️</div><div><strong>Fuerza total</strong><small>45 min · Intermedio</small></div><button class="round-arrow" data-screen="workouts">→</button></div>
+            <div class="mini-workout"><div class="workout-symbol">🧘</div><div><strong>Movilidad y flexibilidad</strong><small>20 min · Básico</small></div><button class="round-arrow" data-screen="workouts">→</button></div>
+          </article>
+          <article class="panel goal-panel">
+    <p class="eyebrow">OBJETIVO SEMANAL</p>
+    <h3>Constancia en movimiento</h3>
+
+    <div class="progress-number">
+        <span id="weeklyCount">0</span>
+        <span>/ 5 sesiones</span>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="weeklyProgress" style="width:0%"></div>
+    </div>
+
+    <p class="muted">
+        Comienza tu primera sesión y registra tu progreso.
+    </p>
+    </article>
+        </div>
+      </section>
+
+      <!-- WORKOUTS -->
+      <section class="screen" id="workouts">
+        <div class="page-heading"><div><p class="eyebrow">PLANIFICA TU MOVIMIENTO</p><h1>Entrenamientos</h1><p class="muted">Explora actividades y elige la que vaya con tu objetivo.</p></div></div>
+        <div class="filter-row" id="workoutFilters"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Cardio">Cardio</button><button class="filter" data-filter="Fuerza">Fuerza</button><button class="filter" data-filter="Flexibilidad">Flexibilidad</button></div>
+        <div class="workout-grid" id="workoutGrid">
+          <article class="workout-card" data-category="Cardio"><div class="workout-cover cover-green">🏃<span>DESTACADO</span></div><div class="workout-info"><p class="eyebrow">CARDIO</p><h3>Cardio dinámico</h3><p class="muted">Activa tu energía con una sesión cardiovascular.</p><div class="workout-meta">◷ 30 min <span>·</span> Nivel intermedio</div><button class="btn secondary full start-workout">Ver entrenamiento</button></div></article>
+          <article class="workout-card" data-category="Fuerza"><div class="workout-cover cover-blue">🏋️</div><div class="workout-info"><p class="eyebrow">FUERZA</p><h3>Fuerza total</h3><p class="muted">Ejercicios generales para desarrollar fuerza.</p><div class="workout-meta">◷ 45 min <span>·</span> Nivel intermedio</div><button class="btn secondary full start-workout">Ver entrenamiento</button></div></article>
+          <article class="workout-card" data-category="Flexibilidad"><div class="workout-cover cover-purple">🧘</div><div class="workout-info"><p class="eyebrow">FLEXIBILIDAD</p><h3>Yoga y movilidad</h3><p class="muted">Una pausa para trabajar movilidad y equilibrio.</p><div class="workout-meta">◷ 20 min <span>·</span> Nivel básico</div><button class="btn secondary full start-workout">Ver entrenamiento</button></div></article>
+          <article class="workout-card" data-category="Cardio"><div class="workout-cover cover-orange">🚴</div><div class="workout-info"><p class="eyebrow">CARDIO</p><h3>Resistencia activa</h3><p class="muted">Actividad continua para mejorar tu resistencia.</p><div class="workout-meta">◷ 35 min <span>·</span> Nivel básico</div><button class="btn secondary full start-workout">Ver entrenamiento</button></div></article>
+        </div>
+      </section>
+
+      <!-- LUGARES CERCANOS -->
+<section class="screen" id="places">
+
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">ENTRENA CERCA DE TI</p>
+            <h1>Lugares cercanos</h1>
+            <p class="muted">
+                Encuentra espacios para realizar tus actividades deportivas.
+            </p>
+        </div>
+    </div>
+
+    <article class="panel location-panel">
+
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">TU UBICACIÓN</p>
+                <h3>Explora tu zona</h3>
+            </div>
+            <span class="date-chip">📍 Mapa interactivo</span>
+        </div>
+
+        <p id="locationMessage" class="muted">
+            Presiona el botón para encontrar lugares deportivos cerca de ti.
+        </p>
+
+        <button class="btn primary" id="findPlacesBtn">
+            📍 Encontrar lugares cercanos
+        </button>
+
+        <div id="sportsMap"></div>
+
+        <h3>Lugares encontrados</h3>
+        <div id="placesList">
+            <p class="muted">Todavía no has buscado lugares.</p>
+        </div>
+
+    </article>
+</section>
+      <!-- CHALLENGES -->
+      <section class="screen" id="challenges">
+        <div class="page-heading"><div><p class="eyebrow">PEQUEÑOS PASOS, GRANDES LOGROS</p><h1>Retos y logros</h1><p class="muted">Marca tus objetivos y celebra tu constancia.</p></div></div>
+        <div class="challenge-grid">
+          <article class="challenge-card panel"><div class="challenge-icon">🏆</div><p class="eyebrow">RETO DE LA SEMANA</p><h3>Semana en movimiento</h3><p class="muted">Registra cinco sesiones de actividad durante la semana.</p><div class="progress-track"><div class="progress-fill" style="width:60%"></div></div><small>3 de 5 sesiones · 60%</small></article>
+          <article class="challenge-card panel"><div class="challenge-icon">🔥</div><p class="eyebrow">CONSTANCIA</p><h3>Activa tu rutina</h3><p class="muted">Organiza tres días de actividad en tu calendario.</p><span class="achievement">Insignia: En movimiento</span></article>
+          <article class="challenge-card panel"><div class="challenge-icon">⭐</div><p class="eyebrow">PRIMEROS PASOS</p><h3>Explora Sportify</h3><p class="muted">Conoce las secciones y personaliza tu perfil.</p><span class="achievement">Insignia: Explorador</span></article>
+        </div>
+      </section>
+      <!-- STATS -->
+<section class="screen" id="stats">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">MIDE TU CONSTANCIA</p>
+            <h1>Estadísticas</h1>
+            <p class="muted">Consulta tu progreso deportivo.</p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <article class="stat-card">
+            <div class="stat-icon lime">◈</div>
+            <p>Entrenamientos realizados</p>
+            <h2 id="statsWorkoutCount">0</h2>
+            <span class="trend">Sesiones completadas</span>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon blue">◷</div>
+            <p>Tiempo activo</p>
+            <h2 id="statsActiveTime">0h 0m</h2>
+            <span class="trend">Tiempo acumulado</span>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon purple">♜</div>
+            <p>Retos completados</p>
+            <h2 id="statsChallengeCount">0</h2>
+            <span class="trend">Logros obtenidos</span>
+        </article>
+    </div>
+
+    <article class="panel chart-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">ACTIVIDAD SEMANAL</p>
+                <h3>Mis entrenamientos</h3>
+            </div>
+            <span class="date-chip">Semana actual</span>
+        </div>
+
+        <div id="weeklyStatsChart" class="chart-bars">
+            <p class="muted">Todavía no tienes entrenamientos registrados.</p>
+        </div>
+    </article>
+</section>
+
+      <!-- PROFILE -->
+      <section class="screen" id="profile">
+        <div class="page-heading"><div><p class="eyebrow">TU IDENTIDAD DEPORTIVA</p><h1>Mi perfil</h1><p class="muted">Consulta y personaliza tu información.</p></div></div>
+        <div class="profile-layout">
+          <article class="panel profile-card"><div class="profile-avatar" id="profileAvatar">🏃</div><h2 id="profileName">Atleta</h2><p class="muted" id="profileEmail">correo@ejemplo.com</p><span class="profile-tag">✦ ATLETA</span><button class="btn secondary full" id="editAvatar">Editar avatar</button></article>
+          <article class="panel profile-details"><p class="eyebrow">INFORMACIÓN DE CUENTA</p><h3>Datos personales</h3><div class="detail-row"><span>Nombre completo</span><strong id="detailName">—</strong></div><div class="detail-row"><span>Correo electrónico</span><strong id="detailEmail">—</strong></div><div class="detail-row"><span>Nombre de cuenta</span><strong id="detailUsername">—</strong></div><div class="detail-row"><span>Plataforma</span><strong>ACTIVATE + CHIMAL</strong></div><button class="btn danger-outline" id="profileLogout">Cerrar sesión</button></article>
+        </div>
+      </section>
+
+      <footer class="footer">ACTIVATE + CHIMAL © 2026 <span>•</span> Ingeniería Deportiva de Alto Nivel</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
